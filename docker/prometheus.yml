@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # spring-temporal 앱 (host에서 ./gradlew bootRun 으로 기동, 8090 포트)
+  - job_name: 'spring-temporal-app'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8090']
+
+  # Temporal 서버 자체 메트릭 (같은 docker network 안에서 temporal:9090 으로 노출)
+  - job_name: 'temporal-server'
+    static_configs:
+      - targets: ['temporal:9090']
